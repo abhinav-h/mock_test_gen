@@ -1,0 +1,35 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: sebi-mock
+
+  datasource:
+    url: jdbc:mysql://localhost:3306/sebi_mock
+    username: root
+    password: ""
+    driver-class-name: com.mysql.cj.jdbc.Driver
+
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.MySQLDialect
+        format_sql: true
+
+# Gemini API Configuration
+gemini:
+  api:
+    key: ${GEMINI_API_KEY:your-api-key-here}
+    url: https://generativelanguage.googleapis.com/v1beta
+
+# Logging Configuration
+logging:
+  level:
+    com.sebi.mock: DEBUG
+    org.springframework.web: INFO
+    org.hibernate: INFO
